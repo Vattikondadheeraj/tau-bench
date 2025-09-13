@@ -83,6 +83,8 @@ class ChatReActAgent(Agent):
                     {"role": "user", "content": obs},
                 ]
             )
+            if cost==None:
+                cost=0.0
             total_cost += cost
             if response.done:
                 break
@@ -99,7 +101,7 @@ You need to act as an agent that use the above tools to help the user according 
 
 At each step, your generation should have exactly the following format:
 Thought:
-<A single line of reasoning to process the context and inform the decision making. Do not include extra lines.>
+<A few lines of reasoning to process the context and inform the decision making and wrap it in <think> and </think> tags.>
 Action:
 {{"name": <The name of the action>, "arguments": <The arguments to the action in json format>}}
 
