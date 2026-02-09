@@ -34,5 +34,5 @@ ALL_TOOLS = [
     ModifyUserAddress,
     ReturnDeliveredOrderItems,
     Think,
-    TransferToHumanAgents,
+    # TransferToHumanAgents,
 ]

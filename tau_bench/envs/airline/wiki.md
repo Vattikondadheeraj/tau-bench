@@ -12,8 +12,6 @@ As an airline agent, you can help users book, modify, or cancel flight reservati
 
 - You should deny user requests that are against this policy.
 
-- You should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions.
-
 ## Domain Basic
 
 - Each user has a profile containing user id, email, addresses, date of birth, payment methods, reservation numbers, and membership tier.

@@ -10016,3 +10016,6 @@ TASKS_TRAIN = [
         outputs=[],
     ),
 ]
+
+
+TASK_INTRUCTIONS_TRAIN = [task.instruction for task in TASKS_TRAIN]

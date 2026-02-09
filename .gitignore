@@ -5,3 +5,6 @@ results/**
 __pycache__/
 *.py[cod]
 *.egg-info/
+.git_broken/
+test.ipynb
+tau_bench/agents/test_agent.ipynb

@@ -88,3 +88,16 @@ class RunConfig(BaseModel):
     shuffle: int = 0
     user_strategy: str = "llm"
     few_shot_displays_path: Optional[str] = None
+    privileged_trajectories_path: Optional[str] = None
+    use_human_privileged: bool = False
+    use_only_hints: bool = False
+    use_self_generated_hints: bool = False
+    self_generated_hints_path: Optional[str] = None
+
+    # User model vLLM server configuration
+    user_model_path: Optional[str] = None
+    user_vllm_port: int = 8001
+    user_n_gpus: Optional[int] = None
+    user_max_total_tokens: int = 4096
+    user_temperature: float = 0.7
+    use_local_user_model: bool = False

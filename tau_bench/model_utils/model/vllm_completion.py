@@ -54,6 +54,8 @@ MAX_CONTEXT_LENGTH_MAP = {
 }
 MAX_CONTEXT_LENGTH_FALLBACK = 128000
 
+BASE_URL =  "http://127.0.0.1:8000/v1"
+
 
 class VLLMCompletionModel(CompletionModel):
     def __init__(
@@ -68,8 +70,8 @@ class VLLMCompletionModel(CompletionModel):
         max_context_length: int | None = None,
     ) -> None:
         self.model = model
-        self.base_url = base_url
-        self.url = os.path.join(base_url, endpoint)
+        self.base_url = BASE_URL
+        self.url = os.path.join(BASE_URL, endpoint)
         self.temperature = temperature
         self.price_per_input_token = (
             price_per_input_token
