@@ -168,6 +168,12 @@ def model_factory(
         from tau_bench.model_utils.model.outlines_completion import OutlinesCompletionModel
 
         return OutlinesCompletionModel(model=model_id, base_url=base_url, temperature=temperature)
+    elif platform == Platform.OPENROUTER:
+        if base_url is None:
+            raise ValueError("base_url must be provided for custom models")
+        from tau_bench.model_utils.model.openrouter import OpenRouterModel
+
+        return OpenRouterModel(model=model_id, base_url=base_url, temperature=temperature)
     elif platform == Platform.VLLM_CHAT:
         if base_url is None:
             raise ValueError("base_url must be provided for custom models")

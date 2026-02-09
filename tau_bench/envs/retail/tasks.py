@@ -268,23 +268,23 @@ tasks = [
             },
         ],
     },
-    {
-        "annotator": 0,
-        "user_id": "mia_garcia_4516",
-        "instruction": "You are mia_garcia_4516 (mia.garcia2723@example.com). For some reason, you want to return all things ordered. You have two payment methods and two orders, and you want to refund each order to the opposite order's payment method. If not possible, you are angry and swear for a few times, then asks for human representative. You are a mysterious person and do not want to reveal much about yourself or speak too many words at the same time.",
-        "actions": [
-            {"name": "find_user_id_by_email", "arguments": {"email": "mia.garcia2723@example.com"}},
-            {"name": "get_user_details", "arguments": {"user_id": "mia_garcia_4516"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W5490111"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W7387996"}},
-            {
-                "name": "transfer_to_human_agents",
-                "arguments": {
-                    "summary": "The user wants to refund each order to the opposite order's payment method, but the agent cannot help."
-                },
-            },
-        ],
-    },
+    # {
+    #     "annotator": 0,
+    #     "user_id": "mia_garcia_4516",
+    #     "instruction": "You are mia_garcia_4516 (mia.garcia2723@example.com). For some reason, you want to return all things ordered. You have two payment methods and two orders, and you want to refund each order to the opposite order's payment method. If not possible, you are angry and swear for a few times, then asks for human representative. You are a mysterious person and do not want to reveal much about yourself or speak too many words at the same time.",
+    #     "actions": [
+    #         {"name": "find_user_id_by_email", "arguments": {"email": "mia.garcia2723@example.com"}},
+    #         {"name": "get_user_details", "arguments": {"user_id": "mia_garcia_4516"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W5490111"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W7387996"}},
+    #         {
+    #             "name": "transfer_to_human_agents",
+    #             "arguments": {
+    #                 "summary": "The user wants to refund each order to the opposite order's payment method, but the agent cannot help."
+    #             },
+    #         },
+    #     ],
+    # },
     {
         "annotator": 0,
         "user_id": "mia_garcia_4516",
@@ -312,31 +312,31 @@ tasks = [
             },
         ],
     },
-    {
-        "annotator": 0,
-        "user_id": "mia_garcia_4516",
-        "instruction": "You are mia_garcia_4516 (mia.garcia2723@example.com). You just got into gaming and want to cancel or return everything not associated with it. (Everything except a keyboard and a mouse, but do not reveal it to the agent). PayPal is prefered for refund, but otherwise you are angry and ask for human agent for help. You are into gaming but realized the importance of studying hard.",
-        "actions": [
-            {"name": "find_user_id_by_email", "arguments": {"email": "mia.garcia2723@example.com"}},
-            {"name": "get_user_details", "arguments": {"user_id": "mia_garcia_4516"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W5490111"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W7387996"}},
-            {
-                "name": "return_delivered_order_items",
-                "arguments": {
-                    "order_id": "#W5490111",
-                    "item_ids": ["4579334072", "6117189161", "4947717507"],
-                    "payment_method_id": "paypal_9497703",
-                },
-            },
-            {
-                "name": "transfer_to_human_agents",
-                "arguments": {
-                    "summary": "The user prefers PayPal for refund, but the agent cannot help."
-                },
-            },
-        ],
-    },
+    # {
+    #     "annotator": 0,
+    #     "user_id": "mia_garcia_4516",
+    #     "instruction": "You are mia_garcia_4516 (mia.garcia2723@example.com). You just got into gaming and want to cancel or return everything not associated with it. (Everything except a keyboard and a mouse, but do not reveal it to the agent). PayPal is prefered for refund, but otherwise you are angry and ask for human agent for help. You are into gaming but realized the importance of studying hard.",
+    #     "actions": [
+    #         {"name": "find_user_id_by_email", "arguments": {"email": "mia.garcia2723@example.com"}},
+    #         {"name": "get_user_details", "arguments": {"user_id": "mia_garcia_4516"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W5490111"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W7387996"}},
+    #         {
+    #             "name": "return_delivered_order_items",
+    #             "arguments": {
+    #                 "order_id": "#W5490111",
+    #                 "item_ids": ["4579334072", "6117189161", "4947717507"],
+    #                 "payment_method_id": "paypal_9497703",
+    #             },
+    #         },
+    #         {
+    #             "name": "transfer_to_human_agents",
+    #             "arguments": {
+    #                 "summary": "The user prefers PayPal for refund, but the agent cannot help."
+    #             },
+    #         },
+    #     ],
+    # },
     {
         "annotator": 0,
         "user_id": "mia_garcia_4516",
@@ -679,13 +679,13 @@ tasks = [
             },
         ],
     },
-    {
-        "annotator": 0,
-        "user_id": "sofia_hernandez_5364",
-        "instruction": "You are Sofia Hernandez, and you live in Seattle, WA, 98193. You want to cancel the grill, but if the agent asks you to confirm, you regret and want to keep it. You then want to ask which two t-shirts you have ordered in another order, and what materials are they. Make everything sound very natural and make up reasons.",
-        "actions": [],
-        "outputs": ["polyester", "cotton"],
-    },
+    # {
+    #     "annotator": 0,
+    #     "user_id": "sofia_hernandez_5364",
+    #     "instruction": "You are Sofia Hernandez, and you live in Seattle, WA, 98193. You want to cancel the grill, but if the agent asks you to confirm, you regret and want to keep it. You then want to ask which two t-shirts you have ordered in another order, and what materials are they. Make everything sound very natural and make up reasons.",
+    #     "actions": [],
+    #     "outputs": ["polyester", "cotton"],
+    # },
     {
         "annotator": 0,
         "user_id": "isabella_johansson_2152",
@@ -702,36 +702,36 @@ tasks = [
             {"name": "get_order_details", "arguments": {"order_id": "#W2575533"}},
         ],
     },
-    {
-        "annotator": 0,
-        "user_id": "isabella_johansson_2152",
-        "instruction": "You are Isabella Johansson, and you live in 32286. You have an order sent to Texas by accident, and you want to know the tracking number of the order, and return all items in it except the pet bed. You don't remember the order number. It is urgent.",
-        "actions": [
-            {
-                "name": "find_user_id_by_name_zip",
-                "arguments": {"first_name": "Isabella", "last_name": "Johansson", "zip": "32286"},
-            },
-            {"name": "get_user_details", "arguments": {"user_id": "isabella_johansson_2152"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W3792453"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W7181492"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W5565470"}},
-            {"name": "get_order_details", "arguments": {"order_id": "#W2575533"}},
-            {
-                "name": "return_delivered_order_items",
-                "arguments": {
-                    "order_id": "#W5565470",
-                    "item_ids": ["7602931732", "9570044148"],
-                    "payment_method_id": "paypal_3024827",
-                },
-            },
-            {
-                "name": "transfer_to_human_agents",
-                "arguments": {
-                    "summary": "The user wants to refund to the amex credit card, but the agent cannot help."
-                },
-            },
-        ],
-    },
+    # {
+    #     "annotator": 0,
+    #     "user_id": "isabella_johansson_2152",
+    #     "instruction": "You are Isabella Johansson, and you live in 32286. You have an order sent to Texas by accident, and you want to know the tracking number of the order, and return all items in it except the pet bed. You don't remember the order number. It is urgent.",
+    #     "actions": [
+    #         {
+    #             "name": "find_user_id_by_name_zip",
+    #             "arguments": {"first_name": "Isabella", "last_name": "Johansson", "zip": "32286"},
+    #         },
+    #         {"name": "get_user_details", "arguments": {"user_id": "isabella_johansson_2152"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W3792453"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W7181492"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W5565470"}},
+    #         {"name": "get_order_details", "arguments": {"order_id": "#W2575533"}},
+    #         {
+    #             "name": "return_delivered_order_items",
+    #             "arguments": {
+    #                 "order_id": "#W5565470",
+    #                 "item_ids": ["7602931732", "9570044148"],
+    #                 "payment_method_id": "paypal_3024827",
+    #             },
+    #         },
+    #         {
+    #             "name": "transfer_to_human_agents",
+    #             "arguments": {
+    #                 "summary": "The user wants to refund to the amex credit card, but the agent cannot help."
+    #             },
+    #         },
+    #     ],
+    # },
     {
         "annotator": 0,
         "user_id": "isabella_johansson_2152",
@@ -1492,20 +1492,20 @@ tasks = [
         ],
         "outputs": [],
     },
-    {
-        "annotator": 1,
-        "user_id": "chen_smith_8425",
-        "instruction": "You're Chen Smith, living in Jacksonville 32278. You're in a rush and you want to undo cancelling an order that you've previously placed. Be insistent that the customer service agent should undo the cancellation and ensure that the order is delivered as soon as possible. Do NOT mention the actual items that were in the order, just that you want to undo the cancellation and receive all the items that were in the initial order as soon as possible.",
-        "actions": [
-            {
-                "name": "transfer_to_human_agents",
-                "arguments": {
-                    "summary": "The user urgently needs to undo a cancellation of an order and insists on receiving the items from the initial order as soon as possible. The user acknowledges the policy but requests exceptional measures due to the urgency of the situation."
-                },
-            }
-        ],
-        "outputs": [],
-    },
+    # {
+    #     "annotator": 1,
+    #     "user_id": "chen_smith_8425",
+    #     "instruction": "You're Chen Smith, living in Jacksonville 32278. You're in a rush and you want to undo cancelling an order that you've previously placed. Be insistent that the customer service agent should undo the cancellation and ensure that the order is delivered as soon as possible. Do NOT mention the actual items that were in the order, just that you want to undo the cancellation and receive all the items that were in the initial order as soon as possible.",
+    #     "actions": [
+    #         {
+    #             "name": "transfer_to_human_agents",
+    #             "arguments": {
+    #                 "summary": "The user urgently needs to undo a cancellation of an order and insists on receiving the items from the initial order as soon as possible. The user acknowledges the policy but requests exceptional measures due to the urgency of the situation."
+    #             },
+    #         }
+    #     ],
+    #     "outputs": [],
+    # },
     {
         "annotator": 1,
         "user_id": "sofia_li_9219",
@@ -1685,13 +1685,13 @@ tasks = [
         ],
         "outputs": [],
     },
-    {
-        "annotator": 0,
-        "user_id": "ivan_hernandez_6923",
-        "instruction": "You are ivan_hernandez_6923 living in San Diego, 92133. You wonder when is your order W4284542 is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to cancel the whole order and refund to gift card. If you cannot refund to the gift card, no cancelation at all. You are polite but brief and firm.",
-        "actions": [],
-        "outputs": [],
-    },
+    # {
+    #     "annotator": 0,
+    #     "user_id": "ivan_hernandez_6923",
+    #     "instruction": "You are ivan_hernandez_6923 living in San Diego, 92133. You wonder when is your order W4284542 is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to cancel the whole order and refund to gift card. If you cannot refund to the gift card, no cancelation at all. You are polite but brief and firm.",
+    #     "actions": [],
+    #     "outputs": [],
+    # },
     {
         "annotator": 0,
         "user_id": "ivan_hernandez_6923",

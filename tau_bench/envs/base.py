@@ -87,6 +87,7 @@ class Env(object):
             observation=initial_observation, info=EnvInfo(task=self.task, source="user")
         )
 
+    
     def step(self, action: Action) -> EnvResponse:
         self.actions.append(action)
 

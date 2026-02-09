@@ -46,6 +46,7 @@ MAX_CONTEXT_LENGTH_MAP = {
 }
 MAX_CONTEXT_LENGTH_FALLBACK = 128000
 
+BASE_URL =  "http://127.0.0.1:8000/v1"
 
 class VLLMChatModel(ChatModel):
     def __init__(
@@ -63,11 +64,11 @@ class VLLMChatModel(ChatModel):
 
         self.model = model
         self.client = OpenAI(
-            base_url=base_url,
+            base_url=BASE_URL,
             api_key=api_key,
         )
         self.async_client = AsyncOpenAI(
-            base_url=base_url,
+            base_url=BASE_URL,
             api_key=api_key,
         )
         self.temperature = temperature

@@ -2,6 +2,7 @@
 
 import abc
 import enum
+import os
 from litellm import completion
 
 from typing import Optional, List, Dict, Any, Union
@@ -41,15 +42,37 @@ class LLMUserSimulationEnv(BaseUserSimulationEnv):
         self.model = model
         self.provider = provider
         self.total_cost = 0.0
+
+        # Handle local vLLM configuration
+        self.api_base = None
+        if provider == "hosted_vllm":
+            self.api_base = os.getenv("USER_VLLM_API_BASE", "http://127.0.0.1:8001/v1")
+
         self.reset()
 
     def generate_next_message(self, messages: List[Dict[str, Any]]) -> str:
-        res = completion(
-            model=self.model, custom_llm_provider=self.provider, messages=messages
-        )
+        completion_kwargs = {
+            "model": self.model,
+            "custom_llm_provider": self.provider,
+            "messages": messages,
+        }
+        if self.provider == "hosted_vllm":
+            kwargs = {"api_base": "http://localhost:8001/v1", "api_key": "EMPTY"}
+        else:
+            kwargs = {}
+        completion_kwargs.update(kwargs)
+        # Add API base for local vLLM
+        if self.provider == "hosted_vllm" and self.api_base:
+            completion_kwargs["api_base"] = self.api_base
+
+        res = completion(**completion_kwargs)
         message = res.choices[0].message
         self.messages.append(message.model_dump())
-        self.total_cost = res._hidden_params["response_cost"]
+
+        # Handle cost tracking (0 for local models)
+        if hasattr(res, "_hidden_params") and "response_cost" in res._hidden_params:
+            self.total_cost += res._hidden_params.get("response_cost",0.0) if res._hidden_params.get("response_cost") else 0.0
+
         return message.content
 
     def build_system_prompt(self, instruction: Optional[str]) -> str:
@@ -65,7 +88,8 @@ Rules:
 - Do not hallucinate information that is not provided in the instruction. For example, if the agent asks for the order id but it is not mentioned in the instruction, do not make up an order id, just say you do not remember or have it.
 - If the instruction goal is satisified, generate '###STOP###' as a standalone message without anything else to end the conversation.
 - Do not repeat the exact instruction in the conversation. Instead, use your own words to convey the same information.
-- Try to make the conversation as natural as possible, and stick to the personalities in the instruction."""
+- Try to make the conversation as natural as possible, and stick to the personalities in the instruction.
+/nothink"""
 
     def reset(self, instruction: Optional[str] = None) -> str:
         self.messages = [
@@ -87,8 +111,8 @@ Rules:
 
 class ReactUserSimulationEnv(LLMUserSimulationEnv):
     def __init__(self, model: str, provider: str) -> None:
+        # Parent __init__ already calls reset(), so don't call it again
         super().__init__(model=model, provider=provider)
-        self.reset()
 
     def build_system_prompt(self, instruction: Optional[str]) -> str:
         instruction_display = (
@@ -115,12 +139,24 @@ User Response:
 <the user response (this will be parsed and sent to the agent)>"""
 
     def generate_next_message(self, messages: List[Dict[str, Any]]) -> str:
-        res = completion(
-            model=self.model, custom_llm_provider=self.provider, messages=messages
-        )
+        completion_kwargs = {
+            "model": self.model,
+            "custom_llm_provider": self.provider,
+            "messages": messages,
+        }
+
+        # Add API base for local vLLM
+        if self.provider == "hosted_vllm" and self.api_base:
+            completion_kwargs["api_base"] = self.api_base
+
+        res = completion(**completion_kwargs)
         message = res.choices[0].message
         self.messages.append(message.model_dump())
-        self.total_cost = res._hidden_params["response_cost"]
+
+        # Handle cost tracking (0 for local models)
+        if hasattr(res, "_hidden_params") and "response_cost" in res._hidden_params:
+            self.total_cost += res._hidden_params["response_cost"]
+
         return self.parse_response(message.content)
 
     def reset(self, instruction: Optional[str] = None) -> str:
@@ -155,21 +191,32 @@ User Response:
 
 class VerifyUserSimulationEnv(LLMUserSimulationEnv):
     def __init__(self, model: str, provider: str, max_attempts: int = 3) -> None:
-        self.model = model
-        self.provider = provider
         self.max_attempts = max_attempts
-        self.reset()
+        # Call parent __init__ which sets model, provider, api_base, and calls reset()
+        super().__init__(model=model, provider=provider)
 
     def generate_next_message(self, messages: List[Dict[str, Any]]) -> str:
         attempts = 0
         cur_message = None
         while attempts < self.max_attempts:
-            res = completion(
-                model=self.model, custom_llm_provider=self.provider, messages=messages
-            )
+            completion_kwargs = {
+                "model": self.model,
+                "custom_llm_provider": self.provider,
+                "messages": messages,
+            }
+
+            # Add API base for local vLLM
+            if self.provider == "hosted_vllm" and self.api_base:
+                completion_kwargs["api_base"] = self.api_base
+
+            res = completion(**completion_kwargs)
             cur_message = res.choices[0].message
-            self.total_cost = res._hidden_params["response_cost"]
-            if verify(self.model, self.provider, cur_message, messages):
+
+            # Handle cost tracking (0 for local models)
+            if hasattr(res, "_hidden_params") and "response_cost" in res._hidden_params:
+                self.total_cost += res._hidden_params["response_cost"]
+
+            if verify(self.model, self.provider, cur_message.content, messages):
                 self.messages.append(cur_message.model_dump())
                 return cur_message.content
             attempts += 1
@@ -269,10 +316,9 @@ Response:
 
 class ReflectionUserSimulationEnv(LLMUserSimulationEnv):
     def __init__(self, model: str, provider: str, max_attempts: int = 2) -> None:
-        self.model = model
-        self.provider = provider
         self.max_attempts = max_attempts
-        self.reset()
+        # Call parent __init__ which sets model, provider, api_base, and calls reset()
+        super().__init__(model=model, provider=provider)
 
     def generate_next_message(self, messages: List[Dict[str, Any]]) -> str:
         cur_messages = messages.copy()

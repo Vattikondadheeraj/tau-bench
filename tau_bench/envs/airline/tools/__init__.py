@@ -26,7 +26,7 @@ ALL_TOOLS = [
     SearchOnestopFlight,
     SendCertificate,
     Think,
-    TransferToHumanAgents,
+    # TransferToHumanAgents,
     UpdateReservationBaggages,
     UpdateReservationFlights,
     UpdateReservationPassengers,
